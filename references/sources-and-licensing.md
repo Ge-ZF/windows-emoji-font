@@ -4,7 +4,7 @@
 - `AppleColorEmoji-Windows.ttf`（约 245 MB），来自 `samuelngs/apple-emoji-ttf` 的 Release
 - `NotoColorEmoji_WindowsCompatible.ttf`（约 10 MB），来自 `googlefonts/noto-emoji`
 
-安装时优先用 `C:\ProgramData\EmojiFontInstaller\cache\` 里通过校验的缓存（**可离线安装**），否则从上游下载并校验大小 + SHA-256。安装成功后（除非 `-NoUpdateCheck`）会尽力联网检查上游最新版：若比本地新且能通过 GitHub 返回的校验值（release 的 `sha256` digest / Noto 的 blob SHA-1），就自动下载、安装并刷新本机缓存，同时更新 `C:\ProgramData\EmojiFontInstaller\versions.json`；断网、超时或限流时仅跳过检查，不影响安装。
+安装时优先用 `C:\ProgramData\EmojiFontInstaller\cache\` 里通过校验的缓存（仅当本机已有该缓存时可离线安装），否则从上游下载并校验大小 + SHA-256 —— 这时需要联网。安装成功后（除非 `-NoUpdateCheck`）会尽力联网检查上游最新版：若比本地新且能通过 GitHub 返回的校验值（release 的 `sha256` digest / Noto 的 blob SHA-1），就自动下载、安装并刷新本机缓存，同时更新 `C:\ProgramData\EmojiFontInstaller\versions.json`；断网、超时或限流时仅跳过检查，不影响安装。
 
 下表是编写本 skill 时锁定的上游版本。只要 GitHub 上的文件没变，校验就会通过；若上游更新导致下载文件哈希不符，脚本会中止并提示，不会写入未经验证的文件。
 

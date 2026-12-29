@@ -1,6 +1,6 @@
 ---
 name: windows-emoji-font
-description: "解决 Windows 11 默认把国旗 emoji 显示成两字母缩写（CN、JP 等）的问题：通过本 skill 把系统 emoji 家族自动映射为 Apple Color Emoji 或 Google（Noto）风格的彩色 emoji，不只是国旗，整套表情、肤色、ZWJ 组合都会跟着换。字体不随包分发，安装时从上游 GitHub 仓库下载并校验（已缓存则离线可用）。当用户说国旗显示成字母/缩写、emoji 变黑白、想要 iOS 或 Google 风格表情、或在新 Windows 电脑上重装时使用。脚本自动提权、校验哈希、可回滚。"
+description: "解决 Windows 11 默认把国旗 emoji 显示成两字母缩写（CN、JP 等）的问题：通过本 skill 把系统 emoji 家族自动映射为 Apple Color Emoji 或 Google（Noto）风格的彩色 emoji，不只是国旗，整套表情、肤色、ZWJ 组合都会跟着换。字体不随包分发，安装时从上游 GitHub 仓库下载并校验，需要联网；仅本机已有通过校验的缓存时才可跳过下载。当用户说国旗显示成字母/缩写、emoji 变黑白、想要 iOS 或 Google 风格表情、或在新 Windows 电脑上重装时使用。脚本自动提权、校验哈希、可回滚。"
 ---
 
 # Windows Emoji 字体安装（Apple Color Emoji / Noto Color Emoji）
@@ -33,7 +33,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $s -Style apple
 # 安装 Noto Color Emoji（Google 风格）
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Style noto
 
-# 不联网检查更新（若本机已有验证过的缓存则可离线安装）
+# 安装后不检查更新（安装本身仍需联网下载字体，除非本机已有通过校验的缓存）
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Style apple -NoUpdateCheck
 
 # 只检查 GitHub 上有没有新版（只读，不需要管理员）
@@ -50,14 +50,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $s -Uninstall
 
 ## 字体来源与优先级
 
-1. **本机缓存** `C:\ProgramData\EmojiFontInstaller\cache\`（存在且通过校验时直接使用，可离线安装）。
+1. **本机缓存** `C:\ProgramData\EmojiFontInstaller\cache\`（仅当文件已存在且通过校验时直接使用，此时无需联网；新机器没有缓存，必须先联网下载）。
 2. **GitHub 上游下载**——缓存缺失或校验失败时使用，同样校验大小 + SHA-256：
    - Apple Color Emoji：`samuelngs/apple-emoji-ttf` 的 Release 资产 `AppleColorEmoji-Windows.ttf`
    - Noto Color Emoji：`googlefonts/noto-emoji` 的 `2D/fonts/NotoColorEmoji_WindowsCompatible.ttf`
 
 安装完成后（除非 `-NoUpdateCheck`）会做一次**尽力而为的联网检查**：
 - GitHub 可访问且线上版本与本地一致 → 记录“已是最新”，不下载。
-- 线上有更新版 → 自动下载并用 GitHub 返回的校验值验证（release 的 `sha256` digest；Noto 用 contents API 的 blob SHA-1），然后安装，并把新字体同步进本机缓存、更新 `C:\ProgramData\EmojiFontInstaller\versions.json`，这样以后离线安装也是新版。
+- 线上有更新版 → 自动下载并用 GitHub 返回的校验值验证（release 的 `sha256` digest；Noto 用 contents API 的 blob SHA-1），然后安装，并把新字体同步进本机缓存、更新 `C:\ProgramData\EmojiFontInstaller\versions.json`，这样以后本机重装也是新版。
 - 断网 / 超时（约 12 秒）/ 限流 → 仅记录“跳过检查”，**不影响本次安装成功**。
 
 ## 安装后

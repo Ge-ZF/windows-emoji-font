@@ -5,9 +5,9 @@ English · [简体中文](./README.zh-CN.md)
 A DeepSeek Harness (DSH) skill for **Windows 11**: make the system show color flags and Apple / Google-style emoji instead of two-letter abbreviations like `CN` or `JP`. It remaps the whole emoji family — not just flags.
 
 <p align="center">
-  <img src="./assets/readme/xhs-01.png" width="32%" alt="Cover: Windows 11 flags no longer show abbreviations" />
-  <img src="./assets/readme/xhs-02.png" width="32%" alt="How it works: five steps of the installer" />
-  <img src="./assets/readme/xhs-03.png" width="32%" alt="Why redirect the registry instead of only installing a font" />
+  <img src="./assets/readme/en/xhs-01.png" width="32%" alt="Cover: Windows 11 flags, not abbreviations" />
+  <img src="./assets/readme/en/xhs-02.png" width="32%" alt="How it works: one install, five steps" />
+  <img src="./assets/readme/en/xhs-03.png" width="32%" alt="Why the registry, not just a font" />
 </p>
 
 ## What it solves
@@ -56,7 +56,7 @@ Full instructions, flags and limits live in [`SKILL.md`](./SKILL.md) (written in
 ## How it works
 
 <p align="center">
-  <img src="./assets/readme/xhs-02.png" width="55%" alt="Five steps: elevate, fetch, redirect, refresh, rollback" />
+  <img src="./assets/readme/en/xhs-02.png" width="55%" alt="Five steps: elevate, fetch, redirect, refresh, rollback" />
 </p>
 
 1. **Elevate** — relaunch itself elevated via UAC when needed.
@@ -89,5 +89,7 @@ Check the licenses yourself before use, redistribution or commercial use. Detail
 ├── references/sources-and-licensing.md
 └── assets/
     ├── verify-apple.png          # real screenshot after install
-    └── readme/xhs-01..03.png     # README cards
+    └── readme/
+        ├── xhs-01..03.png        # 中文 README 配图
+        └── en/xhs-01..03.png     # English README cards
 ```
