@@ -7,7 +7,7 @@ description: "解决 Windows 11 默认把国旗 emoji 显示成两字母缩写�
 
 把系统 emoji 家族（`Segoe UI Emoji`）重定向到一份彩色字体：浏览器默认回退、输入法、微信/飞书/聊天窗口等都会使用它。**不改动**原版 `C:\Windows\Fonts\seguiemj.ttf`，完全可回滚。
 
-**字体不随 skill 分发**：Apple 字体约 245 MB、Noto 约 10 MB，都直接从各自的上游 GitHub 仓库获取。安装时若本机没有通过校验的缓存，会从上游下载并用固定的大小 + SHA-256 校验后才安装；安装成功后会尽量联网检查上游是否有更新版，有的话自动下载、校验并升级。版权许可见 `references/sources-and-licensing.md`。
+**字体不随 skill 分发**：Apple 字体约 245 MB、Noto 约 10 MB，都直接从各自的上游 GitHub 仓库下载。安装时从上游下载并用固定的大小 + SHA-256 校验后才安装（需要联网）；只有本机之前安装过、已通过校验的缓存副本才可跳过下载。安装成功后还会尽量联网检查上游是否有更新版，有的话自动下载、校验并升级。版权许可见 `references/sources-and-licensing.md`。
 
 ## 什么时候用
 
@@ -27,7 +27,7 @@ $s = "$env:USERPROFILE\.dsh\skills\windows-emoji-font\scripts\Install-EmojiFont.
 # 查看当前状态（只读，不需要管理员）
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Status
 
-# 安装 Apple Color Emoji（iOS 风格，默认）—— 优先用已验证缓存，没有则从上游 GitHub 下载并校验
+# 安装 Apple Color Emoji（iOS 风格，默认）—— 从上游 GitHub 下载并校验后安装
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Style apple
 
 # 安装 Noto Color Emoji（Google 风格）
@@ -50,10 +50,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $s -Uninstall
 
 ## 字体来源与优先级
 
-1. **本机缓存** `C:\ProgramData\EmojiFontInstaller\cache\`（仅当文件已存在且通过校验时直接使用，此时无需联网；新机器没有缓存，必须先联网下载）。
-2. **GitHub 上游下载**——缓存缺失或校验失败时使用，同样校验大小 + SHA-256：
+1. **GitHub 上游下载**（默认，需要联网）——校验大小 + SHA-256 后才安装：
    - Apple Color Emoji：`samuelngs/apple-emoji-ttf` 的 Release 资产 `AppleColorEmoji-Windows.ttf`
    - Noto Color Emoji：`googlefonts/noto-emoji` 的 `2D/fonts/NotoColorEmoji_WindowsCompatible.ttf`
+2. **本机缓存** `C:\ProgramData\EmojiFontInstaller\cache\`——只有之前安装过、文件已存在且通过校验时才直接使用（此时无需联网）。新机器没有缓存，必须先联网下载。
 
 安装完成后（除非 `-NoUpdateCheck`）会做一次**尽力而为的联网检查**：
 - GitHub 可访问且线上版本与本地一致 → 记录“已是最新”，不下载。
@@ -79,7 +79,7 @@ $udd = "$env:TEMP\chrome-emoji-check"
 ## 脚本做了什么
 
 1. 未提权则 `Start-Process -Verb RunAs` 重新启动自己（UAC），结束后把提权窗口写的日志回显到当前终端。
-2. 选字体源：本机缓存 → GitHub 上游下载（每步都校验大小与 SHA-256）。
+2. 选字体源：GitHub 上游下载（默认）→ 本机已有且通过校验的缓存可跳过下载（每步都校验大小与 SHA-256）。
 3. 复制到 `C:\Windows\Fonts\` 下独立文件名（Apple=`seguiemjapple.ttf`，Noto=`NotoColorEmoji.ttf`），**从不覆盖** `seguiemj.ttf`。若默认文件名被运行中的进程锁定，会自动改用带版本号的文件名（如 `seguiemjapple-macos-26-….ttf`）。
 4. 把 `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts` 的 `Segoe UI Emoji (TrueType)` 指向实际安装的文件。
 5. `AddFontResourceEx` + 广播 `WM_FONTCHANGE` + 重启 `FontCache` 服务。

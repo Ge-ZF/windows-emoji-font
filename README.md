@@ -5,8 +5,8 @@ English · [简体中文](./README.zh-CN.md)
 A DeepSeek Harness (DSH) skill for **Windows 11**: make the system show color flags and Apple / Google-style emoji instead of two-letter abbreviations like `CN` or `JP`. It remaps the whole emoji family — not just flags.
 
 <p align="center">
-  <img src="./assets/readme/en/xhs-01.png" width="32%" alt="Cover: Windows 11 flags, not abbreviations" />
-  <img src="./assets/readme/en/xhs-02.png" width="32%" alt="Before / after: Windows default shows CN JP codes; after install shows color Apple style emoji" />
+  <img src="./assets/readme/en/xhs-01.png" width="32%" alt="Before / after: Windows default shows CN JP codes; after install shows color Apple style emoji" />
+  <img src="./assets/readme/en/xhs-02.png" width="32%" alt="Cover: Windows 11 flags, not abbreviations" />
   <img src="./assets/readme/en/xhs-03.png" width="32%" alt="How it works: one install, five steps" />
   <img src="./assets/readme/en/xhs-04.png" width="32%" alt="Why the registry, not just a font" />
 </p>
@@ -50,7 +50,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $s -Style noto
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Uninstall
 ```
 
-Fonts are **not shipped in this repository**. The installer uses a verified local cache first, otherwise downloads from the upstream GitHub repositories and checks the pinned size + SHA-256 before installing. After installation it does a best-effort online update check.
+Fonts are **not shipped in this repository**. The installer downloads the font from its upstream GitHub repository and checks the pinned size + SHA-256 before installing. After installation it does a best-effort online update check.
 
 Full instructions, flags and limits live in [`SKILL.md`](./SKILL.md) (written in Chinese).
 
@@ -61,7 +61,7 @@ Full instructions, flags and limits live in [`SKILL.md`](./SKILL.md) (written in
 </p>
 
 1. **Elevate** — relaunch itself elevated via UAC when needed.
-2. **Fetch** — verified cache first, otherwise download from upstream and verify size + SHA-256.
+2. **Fetch** — download from upstream GitHub and verify size + SHA-256 before use.
 3. **Redirect** — copy the font under its own file name and point the registry value `Segoe UI Emoji (TrueType)` at it.
 4. **Refresh** — `AddFontResourceEx` + `WM_FONTCHANGE` + restart `FontCache`.
 5. **Rollback** — one command restores the original registration and removes the replacement font.

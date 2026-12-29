@@ -5,8 +5,8 @@
 DeepSeek Harness（DSH）的 **Windows 11** emoji 美化 skill：把系统默认显示的 `CN`、`JP` 这类两字母缩写，变成彩色的国旗和 Apple / Google 风格表情。改的是整套 emoji 家族，不只是国旗。
 
 <p align="center">
-  <img src="./assets/readme/xhs-02.png" width="32%" alt="换字体前后对比：左侧 Windows 默认显示 CN JP 缩写，右侧 Apple 风格彩色国旗与表情" />
-  <img src="./assets/readme/xhs-01.png" width="32%" alt="封面：Windows 11 国旗不再显示缩写" />
+  <img src="./assets/readme/xhs-01.png" width="32%" alt="换字体前后对比：左侧 Windows 默认显示 CN JP 缩写，右侧 Apple 风格彩色国旗与表情" />
+  <img src="./assets/readme/xhs-02.png" width="32%" alt="封面：Windows 11 国旗不再显示缩写" />
   <img src="./assets/readme/xhs-03.png" width="32%" alt="安装流程：五个动作" />
   <img src="./assets/readme/xhs-04.png" width="32%" alt="为什么重定向注册表而不是只装字体" />
 </p>
@@ -50,7 +50,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $s -Style noto
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Uninstall
 ```
 
-**字体不随本仓库分发**。安装器优先用已校验的本机缓存，否则从上游 GitHub 仓库下载，核对固定的大小 + SHA-256 后再安装；装完会尽量联网检查更新。
+**字体不随本仓库分发**。安装器从上游 GitHub 仓库下载字体，核对固定的大小 + SHA-256 后再安装；装完会尽量联网检查更新。
 
 完整用法、参数和限制见 [`SKILL.md`](./SKILL.md)。
 
@@ -61,7 +61,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $s -Uninstall
 </p>
 
 1. **Elevate** — 未提权时通过 UAC 重新启动自己。
-2. **Fetch** — 优先用已校验缓存，否则从上游下载并校验大小 + SHA-256。
+2. **Fetch** — 从上游 GitHub 下载，校验大小 + SHA-256 后再使用。
 3. **Redirect** — 以独立文件名复制字体，把注册表 `Segoe UI Emoji (TrueType)` 指向它。
 4. **Refresh** — `AddFontResourceEx` + `WM_FONTCHANGE` + 重启 `FontCache`。
 5. **Rollback** — 一条命令恢复原始注册表并删除替换字体。
