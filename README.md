@@ -6,8 +6,9 @@ A DeepSeek Harness (DSH) skill for **Windows 11**: make the system show color fl
 
 <p align="center">
   <img src="./assets/readme/en/xhs-01.png" width="32%" alt="Cover: Windows 11 flags, not abbreviations" />
-  <img src="./assets/readme/en/xhs-02.png" width="32%" alt="How it works: one install, five steps" />
-  <img src="./assets/readme/en/xhs-03.png" width="32%" alt="Why the registry, not just a font" />
+  <img src="./assets/readme/en/xhs-02.png" width="32%" alt="Before / after: Windows default shows CN JP codes; after install shows color Apple style emoji" />
+  <img src="./assets/readme/en/xhs-03.png" width="32%" alt="How it works: one install, five steps" />
+  <img src="./assets/readme/en/xhs-04.png" width="32%" alt="Why the registry, not just a font" />
 </p>
 
 ## What it solves
@@ -56,7 +57,7 @@ Full instructions, flags and limits live in [`SKILL.md`](./SKILL.md) (written in
 ## How it works
 
 <p align="center">
-  <img src="./assets/readme/en/xhs-02.png" width="55%" alt="Five steps: elevate, fetch, redirect, refresh, rollback" />
+  <img src="./assets/readme/en/xhs-03.png" width="55%" alt="Five steps: elevate, fetch, redirect, refresh, rollback" />
 </p>
 
 1. **Elevate** — relaunch itself elevated via UAC when needed.
@@ -90,6 +91,6 @@ Check the licenses yourself before use, redistribution or commercial use. Detail
 └── assets/
     ├── verify-apple.png          # real screenshot after install
     └── readme/
-        ├── xhs-01..03.png        # 中文 README 配图
-        └── en/xhs-01..03.png     # English README cards
+        ├── xhs-01..04.png        # 中文 README 配图
+        └── en/xhs-01..04.png     # English README cards
 ```

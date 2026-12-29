@@ -5,9 +5,10 @@
 DeepSeek Harness（DSH）的 **Windows 11** emoji 美化 skill：把系统默认显示的 `CN`、`JP` 这类两字母缩写，变成彩色的国旗和 Apple / Google 风格表情。改的是整套 emoji 家族，不只是国旗。
 
 <p align="center">
+  <img src="./assets/readme/xhs-02.png" width="32%" alt="换字体前后对比：左侧 Windows 默认显示 CN JP 缩写，右侧 Apple 风格彩色国旗与表情" />
   <img src="./assets/readme/xhs-01.png" width="32%" alt="封面：Windows 11 国旗不再显示缩写" />
-  <img src="./assets/readme/xhs-02.png" width="32%" alt="安装流程：五个动作" />
-  <img src="./assets/readme/xhs-03.png" width="32%" alt="为什么重定向注册表而不是只装字体" />
+  <img src="./assets/readme/xhs-03.png" width="32%" alt="安装流程：五个动作" />
+  <img src="./assets/readme/xhs-04.png" width="32%" alt="为什么重定向注册表而不是只装字体" />
 </p>
 
 ## 解决什么问题
@@ -56,7 +57,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $s -Uninstall
 ## 工作原理
 
 <p align="center">
-  <img src="./assets/readme/xhs-02.png" width="55%" alt="五个动作：提权、取字体、重定向、刷新、回滚" />
+  <img src="./assets/readme/xhs-03.png" width="55%" alt="五个动作：提权、取字体、重定向、刷新、回滚" />
 </p>
 
 1. **Elevate** — 未提权时通过 UAC 重新启动自己。
@@ -89,5 +90,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $s -Uninstall
 ├── references/sources-and-licensing.md
 └── assets/
     ├── verify-apple.png          # 安装后的实测截图
-    └── readme/xhs-01..03.png     # README 配图
+    └── readme/xhs-01..04.png     # README 配图
 ```
