@@ -1,6 +1,6 @@
 ---
 name: windows-emoji-font
-description: "在 Windows 上安装/修复系统级彩色 emoji 字体，让浏览器、输入法、聊天软件默认显示彩色国旗和 iOS 风格表情（Apple Color Emoji，可切回 Noto Color Emoji）。本 skill 不含字体文件，安装时从上游 GitHub 仓库下载并校验（已缓存则离线可用）；装完会尽量联网检查并更新到最新版。当用户说表情/国旗变回字母、显示成 CN JP、emoji 变黑白、想换成苹果/安卓/Noto 表情风格、或要在另一台 Windows 电脑上也这样装时使用。脚本自动提权、校验哈希、可回滚。"
+description: "解决 Windows 11 默认把国旗 emoji 显示成两字母缩写（CN、JP 等）的问题：通过本 skill 把系统 emoji 家族自动映射为 Apple Color Emoji 或 Google（Noto）风格的彩色 emoji，不只是国旗，整套表情、肤色、ZWJ 组合都会跟着换。字体不随包分发，安装时从上游 GitHub 仓库下载并校验（已缓存则离线可用）。当用户说国旗显示成字母/缩写、emoji 变黑白、想要 iOS 或 Google 风格表情、或在新 Windows 电脑上重装时使用。脚本自动提权、校验哈希、可回滚。"
 ---
 
 # Windows Emoji 字体安装（Apple Color Emoji / Noto Color Emoji）
@@ -11,7 +11,8 @@ description: "在 Windows 上安装/修复系统级彩色 emoji 字体，让浏�
 
 ## 什么时候用
 
-- 国旗 emoji 显示成 `CN` `JP` 两个字母（Windows 的 Segoe UI Emoji 不画国旗）。
+- Windows 11 默认把国旗 emoji 显示成 `CN` `JP` 这样的两字母缩写（Segoe UI Emoji 不画国旗）。
+- 不只国旗：整套 emoji 都想统一成 Apple 或 Google（Noto）的彩色风格，肤色、ZWJ 组合表情也一起生效。
 - 装了 Noto 但普通文字/输入法仍是字母（只有显式指定字体的网页才生效）。
 - 想统一换成 iOS/Apple 风格，或想换回 Noto 风格。
 - 换机器、重装系统，或 Windows 大版本更新后设置被重置。

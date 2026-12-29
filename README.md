@@ -1,103 +1,93 @@
-# dsh-beautify-skills
+# windows-emoji-font
 
-DeepSeek Harness（DSH）**美化类** skill 合集。每个 skill 放在独立目录中，一个仓库可以持续收录更多美化类 skill。
+English · [简体中文](./README.zh-CN.md)
 
-A collection of **beautification skills** for DeepSeek Harness (DSH). Each skill lives in its own directory, so more skills of this category can be added over time.
+A DeepSeek Harness (DSH) skill for **Windows 11**: make the system show color flags and Apple / Google-style emoji instead of two-letter abbreviations like `CN` or `JP`. It remaps the whole emoji family — not just flags.
 
-## Skills
+<p align="center">
+  <img src="./assets/readme/xhs-01.png" width="32%" alt="Cover: Windows 11 flags no longer show abbreviations" />
+  <img src="./assets/readme/xhs-02.png" width="32%" alt="How it works: five steps of the installer" />
+  <img src="./assets/readme/xhs-03.png" width="32%" alt="Why redirect the registry instead of only installing a font" />
+</p>
 
-| Skill | 说明 | Description |
-| --- | --- | --- |
-| [`windows-emoji-font`](skills/windows-emoji-font/) | 在 Windows 上安装/修复系统级彩色 emoji 字体：浏览器、输入法、聊天软件默认显示彩色国旗与 iOS（Apple）或 Noto 风格表情；自动提权、校验哈希、可回滚。 | Install/fix system-wide color emoji fonts on Windows so browsers, input methods and chat apps show color flags and Apple or Noto style emoji. Self-elevating, hash-verified, reversible. |
+## What it solves
 
-## 目录结构 / Repository layout
+Windows 11 renders flag emoji as two-letter region indicators (`CN`, `JP`, …) because `Segoe UI Emoji` has no flag glyphs. This skill redirects the system emoji family to a color emoji font, so browsers, input methods and chat apps (WeChat, Feishu, …) all render full-color flags and emoji by default.
 
-```text
-.
-├── README.md
-└── skills/
-    └── windows-emoji-font/
-        ├── SKILL.md                      # skill 说明 / skill instructions
-        ├── scripts/
-        │   └── Install-EmojiFont.ps1     # 安装器 / installer
-        ├── references/
-        │   └── sources-and-licensing.md  # 字体来源、版本哈希与许可 / font sources, hashes, licenses
-        └── assets/
-            └── verify-apple.png          # 实测截图 / verification screenshot
-```
+- **Not only flags.** The mapping swaps the entire emoji set — faces, skin tones, ZWJ sequences, flags — not just country flags.
+- **Two styles.** Apple Color Emoji (iOS look) or Noto Color Emoji (Google look, widest coverage).
+- **Reversible.** The original `C:\Windows\Fonts\seguiemj.ttf` is never touched; `-Uninstall` restores everything.
 
-约定 / Convention:
+## Install
 
-- `skills/<skill-name>/` 是一个 skill 的根目录，`<skill-name>` 使用英文小写与连字符，如 `windows-emoji-font`。
-- 每个 skill 根目录必须有 `SKILL.md`，其 YAML front matter 包含 `name`（与目录名一致）与 `description`。
-- **本仓库不存放字体等有版权的二进制文件**；字体由 skill 脚本从上游 GitHub 仓库下载并校验。
-
-## 安装 / Install
-
-把想要的 skill 目录复制到 DSH 的 skills 目录（Windows：`%USERPROFILE%\.dsh\skills\`）：
-
-Copy the skill directory into your DSH skills folder (`%USERPROFILE%\.dsh\skills\` on Windows):
+Copy this skill into your DSH skills folder:
 
 ```powershell
-git clone https://github.com/Ge-ZF/dsh-beautify-skills.git
-Copy-Item .\dsh-beautify-skills\skills\windows-emoji-font "$env:USERPROFILE\.dsh\skills\" -Recurse -Force
+git clone https://github.com/Ge-ZF/windows-emoji-font.git
+Copy-Item .\windows-emoji-font "$env:USERPROFILE\.dsh\skills\" -Recurse -Force
 ```
 
-如果 DSH 装在别的位置（另一个 profile 或另一个用户），复制到对应的 `<DSH_HOME>\skills\` 即可。
+> Not using DSH? It still works. The skill is just instructions + PowerShell 5.1 scripts — any agent that can run PowerShell or read `SKILL.md` can use it. See [Other agents](#other-agents).
 
-If DSH uses another location (another profile or user), copy it to that `<DSH_HOME>\skills\` instead.
+## Usage
 
-## 用法 / Usage
-
-### windows-emoji-font
-
-脚本会自己请求管理员权限（弹出 UAC 点“是”），无需手动提权。下面假定 skill 位于 `~\.dsh\skills\windows-emoji-font`：
-
-The script requests elevation itself (accept the UAC prompt). Paths below assume the skill is at `~\.dsh\skills\windows-emoji-font`:
+The installer requests elevation itself (accept the UAC prompt). Paths below assume the skill is at `~\.dsh\skills\windows-emoji-font`:
 
 ```powershell
 $s = "$env:USERPROFILE\.dsh\skills\windows-emoji-font\scripts\Install-EmojiFont.ps1"
 
-# 查看状态 / show status（只读 / read-only）
+# Show current status (read-only)
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Status
 
-# 安装 Apple 风格（默认）/ install Apple style (default)
+# Install Apple style (default)
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Style apple
 
-# 安装 Noto 风格 / install Noto style
+# Install Noto style (Google look)
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Style noto
 
-# 回滚 / roll back
+# Roll back to the original Segoe UI Emoji
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -Uninstall
 ```
 
-字体默认从上游 GitHub 仓库下载并校验大小与 SHA-256；安装成功后会尽量联网检查更新。完整说明见 [`skills/windows-emoji-font/SKILL.md`](skills/windows-emoji-font/SKILL.md)。
+Fonts are **not shipped in this repository**. The installer uses a verified local cache first, otherwise downloads from the upstream GitHub repositories and checks the pinned size + SHA-256 before installing. After installation it does a best-effort online update check.
 
-The fonts are downloaded from their upstream GitHub repositories and verified by size and SHA-256 by default; a best-effort update check runs after a successful install. See [`skills/windows-emoji-font/SKILL.md`](skills/windows-emoji-font/SKILL.md) for details.
+Full instructions, flags and limits live in [`SKILL.md`](./SKILL.md) (written in Chinese).
 
-## 字体与许可 / Fonts & Licensing
+## How it works
 
-本仓库只包含 skill 的说明、脚本与文档，**不包含任何字体文件**。安装器会引导用户从以下上游项目获取字体：
+<p align="center">
+  <img src="./assets/readme/xhs-02.png" width="55%" alt="Five steps: elevate, fetch, redirect, refresh, rollback" />
+</p>
 
-This repository contains only skill instructions, scripts and documentation — **no font files**. The installer fetches fonts from these upstream projects:
+1. **Elevate** — relaunch itself elevated via UAC when needed.
+2. **Fetch** — verified cache first, otherwise download from upstream and verify size + SHA-256.
+3. **Redirect** — copy the font under its own file name and point the registry value `Segoe UI Emoji (TrueType)` at it.
+4. **Refresh** — `AddFontResourceEx` + `WM_FONTCHANGE` + restart `FontCache`.
+5. **Rollback** — one command restores the original registration and removes the replacement font.
 
-| 字体 / Font | 上游项目 / Upstream | 许可 / License |
+## Other agents
+
+This skill was built for **DeepSeek Harness**, but it is not tied to it: it is plain instructions plus a PowerShell 5.1 installer, so any agent that can run a shell command or follow a `SKILL.md` can use it. Codex, Claude Code, Cursor and similar agents can load the same folder as a skill; or a human can simply run the script.
+
+## Fonts and licensing
+
+This repository contains only instructions, scripts and images — **no font files**:
+
+| Font | Upstream | License |
 | --- | --- | --- |
-| Apple Color Emoji（macOS 26 构建 / build） | [`samuelngs/apple-emoji-ttf`](https://github.com/samuelngs/apple-emoji-ttf) | 代码 MIT；字体资产归 Apple Inc.，个人自用为主 / code MIT, font assets belong to Apple Inc. |
-| Noto Color Emoji（Windows compatible） | [`googlefonts/noto-emoji`](https://github.com/googlefonts/noto-emoji) | SIL Open Font License 1.1 |
+| Apple Color Emoji (macOS 26 build) | [`samuelngs/apple-emoji-ttf`](https://github.com/samuelngs/apple-emoji-ttf) | code MIT; font assets belong to Apple Inc. |
+| Noto Color Emoji (Windows compatible) | [`googlefonts/noto-emoji`](https://github.com/googlefonts/noto-emoji) | SIL Open Font License 1.1 |
 
-请在使用、分发或商用前自行确认字体的许可条款。详见 [`skills/windows-emoji-font/references/sources-and-licensing.md`](skills/windows-emoji-font/references/sources-and-licensing.md)。
+Check the licenses yourself before use, redistribution or commercial use. Details: [`references/sources-and-licensing.md`](./references/sources-and-licensing.md).
 
-Check the font licenses yourself before use, redistribution or commercial use.
+## Repository layout
 
-## 新增一个 skill / Adding a skill
-
-1. 在 `skills/` 下新建一个英文小写、连字符命名的目录，例如 `skills/my-skill/`。
-2. 目录内放置 `SKILL.md`（含 `name`、`description` 的 YAML front matter）以及脚本、参考资料等。
-3. 不要提交有版权的二进制文件（`.gitignore` 已忽略常见字体格式）。
-4. 在本 README 的 Skills 表格中加一行，然后提交一个 commit。
-
-1. Create an English kebab-case folder under `skills/`, e.g. `skills/my-skill/`.
-2. Put `SKILL.md` (with `name` and `description` front matter) plus scripts/references inside.
-3. Do not commit copyrighted binaries (`.gitignore` ignores common font formats).
-4. Add a row to the Skills table above and commit.
+```text
+.
+├── SKILL.md                      # skill instructions (Chinese)
+├── scripts/Install-EmojiFont.ps1 # installer
+├── references/sources-and-licensing.md
+└── assets/
+    ├── verify-apple.png          # real screenshot after install
+    └── readme/xhs-01..03.png     # README cards
+```
