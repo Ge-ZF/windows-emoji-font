@@ -1,0 +1,12 @@
+# Font binaries are never distributed in this repository
+*.ttf
+*.otf
+*.ttc
+*.woff
+*.woff2
+
+# OS / editor leftovers
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
